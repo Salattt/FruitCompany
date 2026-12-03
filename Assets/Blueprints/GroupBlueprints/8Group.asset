@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26777b7c2f92c774e8d7205d1af34152, type: 3}
+  m_Name: 8Group
+  m_EditorClassIdentifier: Assembly-CSharp::GroupBlueprint
+  _name: Farmers
+  _color: {r: 0.8207547, g: 0.623309, b: 0.623309, a: 0}
+  _groupMenPrefab: {fileID: 7138933613276290437, guid: 798878ea350b0d14bba148da1d1d7cb9, type: 3}
+  _investInfrastructureChance: 1
+  _investInAttackChance: 1
+  _investInDefenceChance: 1
