@@ -1,6 +1,6 @@
 public static class EconomyConf
 {
-    public static float WealthToStatsMultiplicator = 0.1f;
-    public static int minStartingValue = 20;
-    public static int maxStartingValue = 35;
+    public static readonly float WealthToStatsMultiplicator = 0.1f;
+    public static readonly int minStartingValue = 20;
+    public static readonly int maxStartingValue = 35;
 }

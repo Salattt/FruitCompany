@@ -940,6 +940,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1df4f96e0cb685245b19c832acf1170d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 4788351478063985506}
+    - targetCorrespondingSourceObject: {fileID: 8164078558771037576, guid: 1df4f96e0cb685245b19c832acf1170d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2474449360070406316}
   m_SourcePrefab: {fileID: 100100000, guid: 1df4f96e0cb685245b19c832acf1170d, type: 3}
 --- !u!23 &2779747857086336031 stripped
 MeshRenderer:
@@ -972,3 +975,24 @@ MonoBehaviour:
   _leftMenPrefab: {fileID: 1531410308650112105}
   _rightMenPrefab: {fileID: 7872314686145504341}
   _groupPlaceIndicators: {fileID: 1527286004335239130}
+  _highlight: {fileID: 2474449360070406316}
+--- !u!1 &4744295856341500666 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8164078558771037576, guid: 1df4f96e0cb685245b19c832acf1170d, type: 3}
+  m_PrefabInstance: {fileID: 3502601768741209970}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2474449360070406316
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4744295856341500666}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e7e8567097fef3429879782d2aa5ec7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SelectableHighlight
+  _renderers:
+  - {fileID: 2779747857086336031}
+  _highlightColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}

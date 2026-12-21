@@ -24,7 +24,7 @@ public class GroupWar
             if (attacks.ContainsKey(war.Item1))
                 attacks[war.Item1] += groupsById[war.Item2].Attack;
             else
-                attacks.Add(war.Item1, war.Item2);
+                attacks.Add(war.Item1, groupsById[war.Item2].Attack);
         }
         
         return attacks;

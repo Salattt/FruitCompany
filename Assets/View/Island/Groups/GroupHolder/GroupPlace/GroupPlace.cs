@@ -7,6 +7,7 @@ public class GroupPlace : MonoBehaviour
     [SerializeField] private GroupMenController _leftMenPrefab;
     [SerializeField] private GroupMenController _rightMenPrefab;
     [SerializeField] private GropPlaceIndicators  _groupPlaceIndicators;
+    [SerializeField] private SelectableHighlight _highlight;
     
     public int IslandId { get; private set; }
     public int Id { get; private set; } 
@@ -17,8 +18,9 @@ public class GroupPlace : MonoBehaviour
         _leftMenPrefab.SetUpPrefab(groupView.GetGroupMenPrefab());
         _rightMenPrefab.SetUpPrefab(groupView.GetGroupMenPrefab());
         _groupPlaceIndicators.SetUpName(groupView.Name);
+        _highlight.SetUp();
         Id = groupView.Id;
-        Id = islandId;
+        IslandId = islandId;
     }
 
     public void UpdateGroup(IReadOnlyGroupModel groupModel)
@@ -34,6 +36,16 @@ public class GroupPlace : MonoBehaviour
     public void UpdateLeftRelation(int newRelation)
     {
         ChangeRelation(newRelation, _leftMenPrefab);
+    }
+
+    public void SelectGroupPlace()
+    {
+        _highlight.SetHighlight(true);
+    }
+
+    public void UnselectGroupPlace()
+    {
+        _highlight.SetHighlight(false);
     }
     
     private void ChangeRelation(int newRelation, GroupMenController groupMenController)

@@ -5,13 +5,16 @@ using UnityEngine;
 public class AgentPresenter : MonoBehaviour
 {
     [SerializeField] private AgentFactory _agentFactory;
-    private AgentModelController _agentModel;
+    private AgentModel _agentModel;
+    
     public event Action<List<int>> AgentAdded;
     public event Action<int, int> GroupSelected;
+    public event Action<int, int> GroupUnselected;
     public event Action<int, int> GroupChoosen;
+    public event Action<Agent, int, int> AgentAppointedOnGroup;
     public event Action PrepareStarted;
     
-    public void Prepare(TechBonuses techBonuses)
+    public void Prepare(IAgentTechBonuses techBonuses)
     {
         PrepareAgents();
         PrepareAgentController(techBonuses);
@@ -34,6 +37,21 @@ public class AgentPresenter : MonoBehaviour
     {
         return _agentFactory.GetAgentViews();
     }
+
+    public void OnGroupSelected(int islandId, int groupId)
+    {
+        GroupSelected?.Invoke(islandId, groupId);
+    }
+
+    public void OnGroupUnselected(int islandId, int groupId)
+    {
+        GroupUnselected?.Invoke(islandId, groupId);
+    }
+
+    public void OnGroupPicked(int agentId,int islandId, int groupId)
+    {
+        AgentAppointedOnGroup?.Invoke(_agentFactory.GetAgentById(agentId), islandId, groupId);
+    }
     
     private void PrepareAgents()
     {
@@ -45,9 +63,9 @@ public class AgentPresenter : MonoBehaviour
         AgentAdded?.Invoke(agents);
     }
     
-    private void PrepareAgentController(TechBonuses techBonuses)
+    private void PrepareAgentController(IAgentTechBonuses techBonuses)
     {
-        _agentModel = new AgentModelController(new AgentGenerator(techBonuses.PossibleAgents),techBonuses.AgentCount,techBonuses.AgentsRowMaxCount,techBonuses.AgentUpdateFrequency);
+        _agentModel = new AgentModel(new AgentGenerator(techBonuses.PossibleAgents),techBonuses.AgentCount,techBonuses.AgentsRowMaxCount,techBonuses.AgentUpdateFrequency);
     }
 
     private void SubscribeToAgentController()

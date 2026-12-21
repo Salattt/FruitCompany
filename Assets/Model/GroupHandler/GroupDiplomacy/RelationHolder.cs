@@ -12,10 +12,13 @@ public class RelationHolder
         _relations = new List<Relation>();
         
         _relations.Add(new Relation(PossibleRelationStatus.GetDefault(),groups[0].Id, groups[^1].Id));
-        
-        for (int i = 1; i < groups.Count; i++)
+
+        if (groups.Count >= 3)
         {
-            _relations.Add(new Relation(PossibleRelationStatus.GetDefault(),groups[i].Id, groups[i - 1].Id));
+            for (int i = 1; i < groups.Count; i++)
+            {
+                _relations.Add(new Relation(PossibleRelationStatus.GetDefault(),groups[i].Id, groups[i - 1].Id));
+            }
         }
     }
     
@@ -82,7 +85,8 @@ public class RelationHolder
             _relations.Remove(relation);
         }
         
-        _relations.Add(new Relation(PossibleRelationStatus.GetDefault(),groupIds[0], groupIds[1]));
+        if(_relations.Count > 1)
+            _relations.Add(new Relation(PossibleRelationStatus.GetDefault(),groupIds[0], groupIds[1]));
     }
     
     public void CallAllRelations()

@@ -27,7 +27,8 @@ public class GroupDiplomacy
 
     public void Update(IReadOnlyList<IReadOnlyGroupModel> groups)
     {
-        RandomRelationChange(groups[0].Id, groups[^1].Id);
+        if(groups.Count > 1)
+            RandomRelationChange(groups[0].Id, groups[^1].Id);
 
         for (int i =1; i < groups.Count; i++)
         {

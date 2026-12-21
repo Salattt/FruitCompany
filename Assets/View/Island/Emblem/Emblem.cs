@@ -27,8 +27,7 @@ public class Emblem : MonoBehaviour
         TurnOnEmblem(_unionEmblemImage);
     }
     
-    private void TryTurnOffActiveEmblem()
-    {
+    private void TryTurnOffActiveEmblem() {
         if(_activeEmblemImage != null)
             _activeEmblemImage.gameObject.SetActive(false);
     }

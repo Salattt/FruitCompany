@@ -1,5 +1,5 @@
 public static class RelationConf
 {
-    public static int DecreaseRelationChance = 10;
-    public static int IncreaseRelationChance = 1;
+    public static readonly int DecreaseRelationChance = 10;
+    public static readonly int IncreaseRelationChance = 1;
 }

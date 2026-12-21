@@ -24,6 +24,8 @@ public class IslandView : MonoBehaviour
         _presenter.RelationsUpdated += OnRelationUpdated;
         _presenter.IslandIdSetted += OnIslandIdSetted;
         _presenter.PrepareStarted += PrepareToStartRound;
+        _presenter.GroupSelected += OnGroupSelected;
+        _presenter.GroupUnselected += OnGroupUnselected;
     }
 
     private void OnDisable()
@@ -34,11 +36,12 @@ public class IslandView : MonoBehaviour
         _presenter.RelationsUpdated -= OnRelationUpdated;
         _presenter.IslandIdSetted -= OnIslandIdSetted;
         _presenter.PrepareStarted -= PrepareToStartRound;
+        _presenter.GroupSelected -= OnGroupSelected;
+        _presenter.GroupUnselected -= OnGroupUnselected;
     }
 
-    private void OnGroupDefeated(IReadOnlyGroupModel group)
+    private void OnGroupDefeated(int islandId, int groupId)
     {
-        Debug.Log(group.Id);
     }
 
     private void OnIslandIdSetted(int islandId)
@@ -59,5 +62,15 @@ public class IslandView : MonoBehaviour
     private void OnRelationUpdated((int group1Id,int group2Id,int newRelationId) relation)
     {
         _groups.UpdateRelationViews(relation.group1Id, relation.group2Id, relation.newRelationId);
+    }
+
+    private void OnGroupSelected(int groupId)
+    {
+        _groups.SelectGroupPlace(groupId);
+    }
+    
+    private void OnGroupUnselected(int groupId)
+    {
+        _groups.UnselectGroupPlace(groupId);
     }
 }

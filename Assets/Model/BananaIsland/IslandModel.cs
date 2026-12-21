@@ -4,17 +4,16 @@ using UnityEngine;
 public class IslandModel
 {
     private readonly GroupHandler _groupHandler;
-    private readonly Company _company;
     private float _groupTimer = 0;
-    private float _companyTimer = 0;
     private float _groupUpdateFrequency = 1;
     private float _companyUpdateFrequency;
 
     public event Action<List<int>> AgentsAdded;
-    public event Action<IReadOnlyGroupModel> GroupDefeated;
+    public event Action<int> GroupDefeated;
     public event Action<(int group1Id,int group2Id,int newRelationId)> RelationsUpdated;
     public event Action <IReadOnlyGroupModel> GroupUpdated;
     public event Action <IReadOnlyList<IReadOnlyGroupModel>> GroupsUpdated;
+    public event Action LastGroupRemains;
     
     public IslandModel( GroupHandler groupHandler)
     {
@@ -22,6 +21,7 @@ public class IslandModel
 
         _groupHandler.GroupDefeated += OnGroupDefeated;
         _groupHandler.RelationChanged += OnRelationsUpdated;
+        _groupHandler.LastGroupRemains += OnLastGroupRemains;
     }
     
     public IReadOnlyList<IReadOnlyGroupModel> GetGroups()
@@ -34,20 +34,21 @@ public class IslandModel
         _groupHandler.CallAllRelations();
     }
     
-    public void OnAgentAppointed(Agent agent, int groupId)
+    public void OnBonusApplied(int groupId, int leftRelationChange, int rightRelationChange, int attackBonus, int defenseBonus,int wealthBonus)
     {
-        _groupHandler.OnAgentAppointed(agent, groupId);
+        _groupHandler.OnBonusApplied(groupId,leftRelationChange, rightRelationChange, attackBonus, defenseBonus, wealthBonus);
     }
 
     public void Update(float deltaTime)
     {
         UpdateGroups(deltaTime);
-        //UpdateCompany(deltaTime);
     }
 
     public void Stop()
     {
-        
+        _groupHandler.GroupDefeated -= OnGroupDefeated;
+        _groupHandler.RelationChanged -= OnRelationsUpdated;
+        _groupHandler.LastGroupRemains -= OnLastGroupRemains;
     }
 
     private void OnAgentAdded(List<int> agentsId)
@@ -55,14 +56,20 @@ public class IslandModel
         AgentsAdded?.Invoke(agentsId);
     }
 
-    private void OnGroupDefeated(GroupModel groupModel)
+    private void OnGroupDefeated(int groupId)
     {
-        GroupDefeated?.Invoke(groupModel);
+        GroupDefeated?.Invoke(groupId);
     }
 
     private void OnRelationsUpdated((int group1Id, int group2Id, int newRelationId) newRelation)
     {
         RelationsUpdated?.Invoke((newRelation.group1Id, newRelation.group2Id, newRelation.newRelationId));
+    }
+
+    private void OnLastGroupRemains()
+    {
+        Stop();
+        LastGroupRemains?.Invoke();
     }
     
     private void UpdateGroups(float deltaTime)
@@ -76,16 +83,5 @@ public class IslandModel
             
         _groupHandler.Update();
         GroupsUpdated?.Invoke(_groupHandler.GetActiveGroups());
-    }
-
-    private void UpdateCompany(float deltaTime)
-    {
-        _companyTimer += deltaTime;
-
-        if (_companyTimer < _companyUpdateFrequency) 
-            return;
-        
-        _companyTimer = 0;
-        _company.Update();
     }
 }

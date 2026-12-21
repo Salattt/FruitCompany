@@ -10,10 +10,9 @@ public class GroupHandler
     private readonly GroupWar _war;
     private readonly GroupEconomy _economy;
     
-    public event Action<GroupModel> GroupDefeated;
+    public event Action<int> GroupDefeated;
     public event Action<(int group1Id,int group2Id, int newRelation)> RelationChanged;
-    
-    public int ActiveGroupsCount => _activeGroups.Count;
+    public event Action LastGroupRemains;
 
     public GroupHandler(List<GroupModel> activeGroups)
     {
@@ -45,21 +44,21 @@ public class GroupHandler
         return _activeGroups;
     }
     
-    public void OnAgentAppointed(Agent agent,int groupId)
+    public void OnBonusApplied(int groupId, int leftRelationChange, int rightRelationChange, int attackBonus, int defenseBonus,int wealthBonus)
     {
-        if (agent.LeftRelationBonus != 0)
+        if (leftRelationChange != 0)
         {
-            ChangeGroupDiplomacy(groupId, FindLeftGroupId(groupId), agent.LeftRelationBonus);
+            ChangeGroupDiplomacy(groupId, FindLeftGroupId(groupId), leftRelationChange);
         }
 
-        if (agent.RightRelationBonus != 0)
+        if (rightRelationChange != 0)
         {
-            ChangeGroupDiplomacy(groupId, FindRightGroupId(groupId), agent.RightRelationBonus);
+            ChangeGroupDiplomacy(groupId, FindRightGroupId(groupId), rightRelationChange);
         }
 
-        if (agent.AttackBonus != 0 || agent.DefenseBonus != 0 || agent.WealthBonus != 0)
+        if (attackBonus != 0 || defenseBonus != 0 || wealthBonus != 0)
         {
-            ChangeGroupStats(_activeGroupById[groupId], agent.WealthBonus,agent.AttackBonus,agent.DefenseBonus);
+            ChangeGroupStats(_activeGroupById[groupId], wealthBonus,attackBonus,defenseBonus);
         }
     }
 
@@ -78,6 +77,11 @@ public class GroupHandler
         _war.Update(_activeGroupById, _diplomacy.GetWars());
     }
 
+    private void Stop()
+    {
+        _diplomacy.RelationChanged -= OnRelationChanged;
+    }
+    
     private void EconomyUpdate()
     {
         foreach (var group in _activeGroups)
@@ -96,8 +100,16 @@ public class GroupHandler
         groupModel.GetDefeated -= OnGroupDefeated;
         
         _activeGroups.Remove(groupModel);
+
+        if (_activeGroups.Count == 1)
+        {
+            Stop();
+            LastGroupRemains?.Invoke();
+            return;
+        }
+        
         _diplomacy.OnGroupDeleted(groupModel.Id);
-        GroupDefeated?.Invoke(groupModel);
+        GroupDefeated?.Invoke(groupModel.Id);
     }
 
     private void ChangeGroupStats(GroupModel groupModel, int wealthChange,int attackChange,int defenseChange)

@@ -31,11 +31,8 @@ public class GroupHolder : MonoBehaviour
         
         _emblemController.gameObject.SetActive(true);
         
-        
         for (int i = 0; i < groupViews.Count; i++)
         {
-            _emblemController.SetUpRelation(i,1);
-            
             _groupPlaces[i].gameObject.SetActive(true);
             _groupPlaces[i].SetUp(groupViews[i],_islandId);
             
@@ -87,6 +84,22 @@ public class GroupHolder : MonoBehaviour
         }
     }
 
+    public void SelectGroupPlace(int groupId)
+    {
+        if (_groupPlacesByGroupId.ContainsKey(groupId))
+        {
+            _groupPlacesByGroupId[groupId].SelectGroupPlace();
+        }
+    }
+
+    public void UnselectGroupPlace(int groupId)
+    {
+        if (_groupPlacesByGroupId.ContainsKey(groupId))
+        {
+            _groupPlacesByGroupId[groupId].UnselectGroupPlace();
+        }
+    }
+    
     private void UpdateRelationsWith0Number(int groupWithZeroNumberId,int secondGroupNumber,int secondGroupId, int newRelationId)
     {
         if (secondGroupId == 1)
@@ -109,6 +122,9 @@ public class GroupHolder : MonoBehaviour
     {
         int minNumber = Math.Min(group1Number, group2Number);
 
+        if(_groupPlaces.Count <= 2)
+            _emblemController.SetUpRelation(minNumber, newRelationId);
+        
         if (minNumber == 0)
         {
             if (group1Number == _groupPlaces.Count - 1 || group2Number == _groupPlaces.Count - 1)

@@ -1,26 +1,28 @@
 using System.Collections.Generic;
 
-public class TechBonuses
+public class TechBonuses : IAgentTechBonuses,ICompanyTechBonuses,IIslandTechBonuses
 {
     public IReadOnlyList<int> PossibleAgents { get; }
     public float BananaTechMultiplicator { get;}
-    public float BaseBananaTimeMultiplicator { get; private set; }
-    public float BananaTimeMultiplicatorBonus { get; private set; }
-    public int BananaCost { get;}
+    public float BaseBananaTimeMultiplicator { get; }
+    public float BananaTimeMultiplicatorBonus { get;  }
+    public int BaseBananaProduction { get;}
+    public float BananaProductionFrequency { get; }
     public int AgentCount { get;}
     public int AgentsRowMaxCount { get;}
     public float AgentUpdateFrequency { get; }
     
-    public TechBonuses(float  bananaTechMultiplicator, int bananaCost, float bananaTimeMultiplicatorBonus, 
-        float baseBananaTimeMultiplicatorBonus, int agentCount, int agentsRowMaxCount,float agentUpdateFrequency,List<int> possibleAgents)
+    public TechBonuses(float  bananaTechMultiplicator, int baseBananaProduction, float bananaTimeMultiplicatorBonus, 
+        float baseBananaTimeMultiplicatorBonus, int agentCount, int agentsRowMaxCount,float agentUpdateFrequency,float bananaProductionFrequency,List<int> possibleAgents)
     {
         BananaTechMultiplicator = bananaTechMultiplicator;
-        BananaCost = bananaCost;
+        BaseBananaProduction = baseBananaProduction;
         BaseBananaTimeMultiplicator = baseBananaTimeMultiplicatorBonus;
         AgentCount = agentCount;
         BananaTimeMultiplicatorBonus =  bananaTimeMultiplicatorBonus;
         PossibleAgents = possibleAgents;
         AgentsRowMaxCount = agentsRowMaxCount;
         AgentUpdateFrequency = agentUpdateFrequency;
+        BananaProductionFrequency = bananaProductionFrequency;
     }
 }

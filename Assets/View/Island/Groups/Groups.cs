@@ -95,4 +95,14 @@ public class Groups : MonoBehaviour
     {
         _activeGroupHolder.UpdateRelations(group1Id, group2Id, newRelationId);
     }
+
+    public void SelectGroupPlace(int groupId)
+    {
+        _activeGroupHolder.SelectGroupPlace(groupId);
+    }
+
+    public void UnselectGroupPlace(int groupId)
+    {
+        _activeGroupHolder.UnselectGroupPlace(groupId);
+    }
 }

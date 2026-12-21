@@ -8,8 +8,8 @@ public class RoundManager : MonoBehaviour
     
     private bool _isRoundStarted = false;
 
-    private TechBonuses _bonuses = new TechBonuses(1, 1, 1, 1, 3,
-        3, 3, new List<int> { 0, 1, 2, 3 });
+    private TechBonuses _bonuses = new TechBonuses(1, 50, 1, 1, 3,
+        3, 3, 2,new List<int> { 0, 1, 2, 3 ,4});
     
     private void Update()
     {
