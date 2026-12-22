@@ -5,14 +5,12 @@ public class TechModel
 {
     private BigNumber _baseCost;
     
-    public event Action<int> LvlIncrease;
+    public event Action<int,int> LvlIncrease;
     
     public IReadOnlyList<int> PossibleAgents { get; private set; }
     public int Id { get; private set; }
     public int MaxLvl{ get; private set; }
     public int CurrentLvl{ get; private set; }
-    public string Name{ get; private set; }
-    public string Description{ get; private set; }
     public float BananaTechMultiplicator { get;private set;}
     public float BaseBananaTimeMultiplicator { get; private set;}
     public float BananaTimeMultiplicatorBonus { get;  private set;}
@@ -30,16 +28,14 @@ public class TechModel
         }
     }
 
-    public TechModel(int id, int maxLvl, int currentLvl, BigNumber cost, string name, string description, float bananaTechMultiplicator,
+    public TechModel(int id, int maxLvl, BigNumber cost, float bananaTechMultiplicator,
         float baseBananaTimeMultiplicator, float bananaTimeMultiplicatorBonus, int baseBananaProduction, float bananaProductionFrequency,
         int agentCount, int agentsRowMaxCount, float agentUpdateFrequency,IReadOnlyList<int> possibleAgents)
     {
         Id = id;
         MaxLvl = maxLvl;
-        CurrentLvl = currentLvl;
+        CurrentLvl = 0;
         _baseCost = cost;
-        Name = name;
-        Description = description;
         BananaTechMultiplicator = bananaTechMultiplicator;
         BaseBananaTimeMultiplicator = baseBananaTimeMultiplicator;
         BananaTimeMultiplicatorBonus = bananaTimeMultiplicatorBonus;
@@ -51,9 +47,9 @@ public class TechModel
         PossibleAgents = possibleAgents;
     }
     
-    public void IcreaseLvl()
+    public void IncreaseLvl()
     {
         CurrentLvl++;
-        LvlIncrease?.Invoke(Id);
+        LvlIncrease?.Invoke(Id, CurrentLvl);
     }
 }
